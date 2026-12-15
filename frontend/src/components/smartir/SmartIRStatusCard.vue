@@ -7,17 +7,7 @@
         
         <!-- Compact Status Info -->
         <div class="header-badges">
-          <!-- Always show simulation toggle pill -->
-          <div 
-            class="simulation-toggle-pill" 
-            :class="{ active: simulatingNotInstalled }"
-            @click.stop="toggleInstallSimulation"
-            :title="simulatingNotInstalled ? 'Click to show as installed' : 'Click to simulate not-installed'"
-          >
-            <i class="mdi" :class="simulatingNotInstalled ? 'mdi-eye-off' : 'mdi-eye'"></i>
-            <span>{{ simulatingNotInstalled ? 'Simulating: Not Installed' : 'Simulation Mode' }}</span>
-          </div>
-          
+
           <!-- Status badges (only when showing as installed) -->
           <template v-if="displayStatus?.installed">
             <div class="status-badge-mini success">
@@ -126,7 +116,7 @@
       </div>
 
       <!-- Filter Bar -->
-      <div v-if="allProfiles.length > 0 && !simulatingNotInstalled" class="filter-bar">
+      <div v-if="allProfiles.length > 0" class="filter-bar">
         <!-- Search Row with Filter Toggle -->
         <div class="filter-search-row">
           <button 
@@ -191,7 +181,7 @@
       </div>
 
       <!-- Profile Cards Grid -->
-      <div v-if="viewMode === 'grid' && !simulatingNotInstalled" class="profiles-grid">
+      <div v-if="viewMode === 'grid'" class="profiles-grid">
         <SmartIRProfileCard
           v-for="profile in filteredProfiles"
           :key="`${profile.platform}-${profile.code}`"
@@ -205,7 +195,7 @@
 
       <!-- Profile List View -->
       <SmartIRProfileListView
-        v-else-if="viewMode === 'list' && !simulatingNotInstalled && filteredProfiles.length > 0"
+        v-else-if="viewMode === 'list' && filteredProfiles.length > 0"
         :profiles="filteredProfiles"
         @edit="(profile) => editProfile(profile.platform, profile)"
         @commands="(profile) => editProfile(profile.platform, profile, 2)"
@@ -214,7 +204,7 @@
       />
 
       <!-- No Results -->
-      <div v-if="allProfiles.length > 0 && filteredProfiles.length === 0 && !simulatingNotInstalled" class="no-results">
+      <div v-if="allProfiles.length > 0 && filteredProfiles.length === 0" class="no-results">
         <i class="mdi mdi-filter-off"></i>
         <h3>No profiles match your filters</h3>
         <p>Try adjusting your search or filter criteria</p>
@@ -297,7 +287,7 @@ const loading = ref(false)
 const error = ref(null)
 const status = ref(smartirStatus?.value || null)
 // Load simulation state from localStorage
-const simulatingNotInstalled = ref(localStorage.getItem('smartir_simulate_not_installed') === 'true')
+
 const showHelp = ref(false)
 const showSettingsMenu = ref(false)
 const isExpanded = ref(true)
@@ -363,24 +353,8 @@ const defaultBenefits = [
 // All supported SmartIR platforms
 const allPlatforms = ['climate', 'media_player', 'fan', 'light']
 
-// Display status that can be toggled for simulation
-const displayStatus = computed(() => {
-  if (simulatingNotInstalled.value) {
-    return {
-      installed: false,
-      recommendation: {
-        message: 'Install SmartIR to unlock climate device support!',
-        benefits: [
-          'Full climate entity support (AC, heaters)',
-          '120+ pre-configured device profiles',
-          'Temperature and humidity sensor integration',
-          'HVAC mode control (heat, cool, auto, dry, fan)'
-        ]
-      }
-    }
-  }
-  return status.value
-})
+// Always use the actual SmartIR status reported by Home Assistant.
+const displayStatus = computed(() => status.value)
 const platformCount = computed(() => {
   return displayStatus.value?.platforms?.length || 0
 })
@@ -390,16 +364,6 @@ const totalDevices = computed(() => {
   return Object.values(displayStatus.value.device_counts).reduce((sum, count) => sum + count, 0)
 })
 
-function toggleInstallSimulation() {
-  simulatingNotInstalled.value = !simulatingNotInstalled.value
-  // Persist to localStorage
-  localStorage.setItem('smartir_simulate_not_installed', simulatingNotInstalled.value.toString())
-  
-  // Reload profiles when toggling back to installed
-  if (!simulatingNotInstalled.value && status.value?.installed) {
-    loadAllProfiles()
-  }
-}
 
 const filteredProfiles = computed(() => {
   let profiles = allProfiles.value
