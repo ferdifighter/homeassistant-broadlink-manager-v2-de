@@ -30,15 +30,19 @@
     </div>
 
     <!-- Device List Component -->
-    <DeviceList />
+    <section id="devices-section" class="dashboard-section devices-section">
+      <DeviceList />
+    </section>
 
     <!-- SmartIR Status Card -->
-    <SmartIRStatusCard 
-      v-if="smartirEnabled"
-      ref="smartirStatusCard"
-      @create-profile="handleCreateProfile"
-      @edit-profile="handleEditProfile"
-    />
+    <section id="smartir-section" class="dashboard-section smartir-section">
+      <SmartIRStatusCard 
+        v-if="smartirEnabled"
+        ref="smartirStatusCard"
+        @create-profile="handleCreateProfile"
+        @edit-profile="handleEditProfile"
+      />
+    </section>
 
     <!-- SmartIR Profile Builder Modal -->
     <SmartIRProfileBuilder

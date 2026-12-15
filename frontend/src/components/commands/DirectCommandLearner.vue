@@ -749,6 +749,9 @@ const finish = () => {
 
 .modal-body {
   padding: 18px 20px;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: calc(90vh - 78px);
 }
 
 .modal-body form {

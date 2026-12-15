@@ -2817,6 +2817,10 @@ const copyCommandCode = async (commandName) => {
   align-items: start;
   gap: 18px;
   padding: 18px 20px;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: calc(90vh - 78px);
+  overflow-y: auto;
 }
 
 .modal-body > form,

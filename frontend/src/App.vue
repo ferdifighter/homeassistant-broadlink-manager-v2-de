@@ -96,6 +96,31 @@
       </div>
     </header>
 
+    <aside class="app-sidebar" aria-label="App-Navigation">
+      <div class="sidebar-label">Broadlink Manager</div>
+      <button class="sidebar-item active" @click="scrollToSection('dashboard')">
+        <i class="mdi mdi-view-dashboard-outline"></i>
+        <span>Dashboard</span>
+      </button>
+      <button class="sidebar-item" @click="scrollToSection('devices')">
+        <i class="mdi mdi-remote"></i>
+        <span>Geräte</span>
+      </button>
+      <button class="sidebar-item" @click="scrollToSection('commands')">
+        <i class="mdi mdi-code-tags"></i>
+        <span>Befehle</span>
+      </button>
+      <button class="sidebar-item" @click="scrollToSection('smartir')">
+        <i class="mdi mdi-air-conditioner"></i>
+        <span>SmartIR</span>
+      </button>
+      <div class="sidebar-spacer"></div>
+      <button class="sidebar-item" @click="showSettingsMenu = true">
+        <i class="mdi mdi-cog-outline"></i>
+        <span>Einstellungen</span>
+      </button>
+    </aside>
+
     <main class="app-main">
       <Dashboard />
     </main>
@@ -133,6 +158,16 @@ const smartirEnabled = ref(localStorage.getItem('smartir_enabled') !== 'false') 
 
 const changeLanguage = (nextLocale) => {
   setLocale(nextLocale)
+}
+
+const scrollToSection = (section) => {
+  const selectors = {
+    dashboard: '.dashboard',
+    devices: '.device-list-card',
+    commands: '.device-list-card',
+    smartir: '.smartir-status-card'
+  }
+  document.querySelector(selectors[section] || '.dashboard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 // Check if SmartIR is actually installed
@@ -353,6 +388,67 @@ provide('toast', toastRef)
   background: var(--ha-surface-color);
 }
 
+.app-sidebar {
+  position: fixed;
+  top: 73px;
+  bottom: 0;
+  left: 0;
+  width: 188px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: color-mix(in srgb, var(--ha-card-background) 96%, var(--ha-primary-color));
+  border-right: 1px solid var(--ha-border-color);
+  z-index: 90;
+}
+
+.sidebar-label {
+  padding: 0 12px 12px;
+  color: var(--ha-text-secondary-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ha-text-secondary-color);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+  background: color-mix(in srgb, var(--ha-primary-color) 14%, transparent);
+  color: var(--ha-primary-color);
+}
+
+.sidebar-item:hover {
+  transform: translateX(2px);
+}
+
+.sidebar-item i {
+  width: 20px;
+  font-size: 19px;
+  text-align: center;
+}
+
+.sidebar-spacer {
+  flex: 1;
+}
+
 .app-header {
   background: var(--ha-card-background);
   border-bottom: 1px solid var(--ha-border-color);
@@ -427,7 +523,7 @@ provide('toast', toastRef)
   flex: 1;
   max-width: 1400px;
   width: 100%;
-  margin: 0 auto;
+  margin: 0 auto 0 188px;
   padding: 24px;
 }
 
@@ -615,6 +711,34 @@ provide('toast', toastRef)
 
 /* ===== Mobile Responsive Styles ===== */
 @media (max-width: 767px) {
+  .app-sidebar {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ha-border-color);
+  }
+
+  .sidebar-label,
+  .sidebar-spacer {
+    display: none;
+  }
+
+  .sidebar-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .sidebar-item span {
+    display: none;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
   /* App header */
   .app-header {
     padding: 12px 16px;
