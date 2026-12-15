@@ -10,31 +10,6 @@
     <!-- SmartIR Banner -->
     <SmartIRBanner v-if="view === 'dashboard' && smartirEnabled" />
 
-    <!-- Welcome Banner (hidden on mobile, dismissable on desktop) -->
-    <div v-if="view === 'dashboard' && !isMobile && !bannerDismissed" class="welcome-banner">
-      <button class="dismiss-button" @click="dismissBanner" title="Dismiss">
-        <i class="mdi mdi-close"></i>
-      </button>
-      <div class="banner-content">
-        <div class="banner-icon">
-          <i class="mdi mdi-rocket-launch"></i>
-        </div>
-        <div class="banner-text">
-          <h2>Welcome to Broadlink Manager v2!</h2>
-          <p>Manage your IR/RF devices with a modern Vue 3 interface</p>
-        </div>
-      </div>
-      <div class="status-badges">
-        <span class="badge success">
-          <i class="mdi mdi-check-circle"></i>
-          Vue 3 Ready
-        </span>
-        <span class="badge warning">
-          <i class="mdi mdi-beta"></i>
-          Beta
-        </span>
-      </div>
-    </div>
 
     <!-- Device List Component -->
     <section v-if="view === 'dashboard' || view === 'devices' || view === 'commands'" id="devices-section" class="dashboard-section devices-section">

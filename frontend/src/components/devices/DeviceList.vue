@@ -1,10 +1,7 @@
 <template>
   <div class="device-list-card">
     <div class="card-header">
-      <button class="icon-button chevron-button" @click="toggleExpanded">
-        <i class="mdi" :class="isExpanded ? 'mdi-chevron-up' : 'mdi-chevron-down'"></i>
-      </button>
-      <div class="header-left" @click="toggleExpanded">
+      <div class="header-left">
         <div class="header-icon">
           <i class="mdi mdi-devices"></i>
         </div>
@@ -75,7 +72,7 @@
       </div>
     </div>
 
-    <div v-show="isExpanded" class="card-body">
+    <div class="card-body">
 
     <!-- Device Discovery Banner -->
     <DeviceDiscovery ref="discoveryRef" @adopt="adoptDevice" />
@@ -2258,4 +2255,55 @@ const handleSendCommand = async ({ device, command }) => {
     padding: 14px;
   }
 }
+/* Final flat operations layout: no accordion shell, no oversized rounding. */
+.device-list-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.card-header {
+  padding: 13px 16px;
+  border: 1px solid var(--ha-border-color);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: var(--ha-card-background);
+  box-shadow: none;
+}
+
+.card-header:hover {
+  background: var(--ha-card-background);
+}
+
+.header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+}
+
+.card-body {
+  padding: 16px;
+  border: 1px solid var(--ha-border-color);
+  border-top: 1px solid var(--ha-border-color);
+  border-radius: 0 0 5px 5px;
+  background: color-mix(in srgb, var(--ha-card-background) 35%, transparent);
+  gap: 16px;
+}
+
+.device-grid {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 10px;
+}
+
+.device-grid :deep(.device-card) {
+  min-height: 0;
+}
+
+@media (min-width: 1200px) {
+  .device-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 </style>

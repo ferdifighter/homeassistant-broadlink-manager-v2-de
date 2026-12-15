@@ -229,4 +229,30 @@ onMounted(() => {
     flex: 1;
   }
 }
+
+/* Compact alert strip instead of a decorative rounded banner. */
+.smartir-banner {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.banner-content {
+  gap: 12px;
+}
+
+.banner-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.banner-actions {
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-text {
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
 </style>

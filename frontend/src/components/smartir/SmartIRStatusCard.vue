@@ -1,10 +1,7 @@
 <template>
   <div class="smartir-status-card">
     <div class="card-header">
-      <button class="icon-button chevron-button" @click="isExpanded = !isExpanded">
-        <i class="mdi" :class="isExpanded ? 'mdi-chevron-up' : 'mdi-chevron-down'"></i>
-      </button>
-      <div class="header-left" @click="isExpanded = !isExpanded">
+      <div class="header-left">
         <img :src="smartirLogo" alt="SmartIR" class="smartir-logo" />
         <h3>{{ isMobile ? 'SmartIR' : 'SmartIR Integration' }}</h3>
         
@@ -89,7 +86,7 @@
       </div>
     </div>
 
-    <div v-show="isExpanded">
+    <div>
       <!-- Loading State -->
       <div v-if="loading" class="card-body loading-state">
         <div class="spinner"></div>
@@ -384,7 +381,6 @@ const displayStatus = computed(() => {
   }
   return status.value
 })
-
 const platformCount = computed(() => {
   return displayStatus.value?.platforms?.length || 0
 })
@@ -1840,4 +1836,40 @@ defineExpose({
     min-width: 200px;
   }
 }
+/* Flat integration section: persistent content instead of an accordion. */
+.smartir-status-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.smartir-status-card > .card-header {
+  padding: 13px 16px;
+  border: 1px solid var(--ha-border-color);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: var(--ha-card-background);
+  box-shadow: none;
+}
+
+.smartir-status-card .card-body {
+  border: 1px solid var(--ha-border-color);
+  border-radius: 0 0 5px 5px;
+  background: color-mix(in srgb, var(--ha-card-background) 35%, transparent);
+  padding: 16px;
+}
+
+.smartir-status-card .profile-grid,
+.smartir-status-card .device-grid {
+  gap: 10px;
+}
+
+.smartir-status-card .profile-card,
+.smartir-status-card .smartir-profile-card {
+  border-radius: 5px;
+  box-shadow: none;
+}
+
 </style>
+

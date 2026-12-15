@@ -423,3 +423,75 @@ border-radius: 9px;
   }
 }
 
+/* Final compact card treatment: crisp edges and low visual noise. */
+.device-card,
+.profile-card {
+  border-radius: 5px;
+  padding: 12px;
+  gap: 10px;
+  background: var(--ha-card-background);
+  box-shadow: none;
+}
+
+.device-card:hover,
+.profile-card:hover {
+  transform: none;
+  border-color: var(--ha-primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.device-header,
+.profile-card-header {
+  gap: 10px;
+}
+
+.device-icon,
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+}
+
+.device-info h3,
+.profile-details h4 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.device-type,
+.tag {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.device-stats,
+.profile-stats {
+  gap: 9px;
+}
+
+.stat,
+.profile-stats {
+  font-size: 12px;
+}
+
+.device-meta {
+  padding-top: 8px;
+}
+
+.device-id,
+.device-code,
+.storage-name,
+.broadlink-entity,
+.controller-device {
+  font-size: 10px;
+}
+
+.icon-btn,
+.action-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+}
+
+
