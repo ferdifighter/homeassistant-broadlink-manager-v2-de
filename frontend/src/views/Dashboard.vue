@@ -1,10 +1,17 @@
 <template>
   <div class="dashboard">
+    <div v-if="view !== 'dashboard'" class="page-heading">
+      <div>
+        <p class="eyebrow">Broadlink Manager</p>
+        <h2>{{ view === 'devices' ? 'Geräte' : view === 'commands' ? 'Befehle' : 'SmartIR' }}</h2>
+        <p>{{ view === 'devices' ? 'Broadlink-Geräte verwalten und bearbeiten.' : view === 'commands' ? 'Gelernte IR- und RF-Befehle testen und organisieren.' : 'SmartIR-Profile und Klimageräte verwalten.' }}</p>
+      </div>
+    </div>
     <!-- SmartIR Banner -->
-    <SmartIRBanner v-if="smartirEnabled" />
+    <SmartIRBanner v-if="view === 'dashboard' && smartirEnabled" />
 
     <!-- Welcome Banner (hidden on mobile, dismissable on desktop) -->
-    <div v-if="!isMobile && !bannerDismissed" class="welcome-banner">
+    <div v-if="view === 'dashboard' && !isMobile && !bannerDismissed" class="welcome-banner">
       <button class="dismiss-button" @click="dismissBanner" title="Dismiss">
         <i class="mdi mdi-close"></i>
       </button>
@@ -30,12 +37,12 @@
     </div>
 
     <!-- Device List Component -->
-    <section id="devices-section" class="dashboard-section devices-section">
+    <section v-if="view === 'dashboard' || view === 'devices' || view === 'commands'" id="devices-section" class="dashboard-section devices-section">
       <DeviceList />
     </section>
 
     <!-- SmartIR Status Card -->
-    <section id="smartir-section" class="dashboard-section smartir-section">
+    <section v-if="view === 'dashboard' || view === 'smartir'" id="smartir-section" class="dashboard-section smartir-section">
       <SmartIRStatusCard 
         v-if="smartirEnabled"
         ref="smartirStatusCard"
@@ -57,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, inject } from 'vue'
+import { ref, inject, computed } from 'vue'
 import { useToast } from '@/composables/useToast'
 import { useResponsive } from '@/composables/useResponsive'
 import DeviceList from '@/components/devices/DeviceList.vue'
@@ -65,6 +72,14 @@ import SmartIRBanner from '@/components/common/SmartIRBanner.vue'
 import SmartIRStatusCard from '@/components/smartir/SmartIRStatusCard.vue'
 import SmartIRProfileBuilder from '@/components/smartir/SmartIRProfileBuilder.vue'
 
+const props = defineProps({
+  view: {
+    type: String,
+    default: 'dashboard'
+  }
+})
+
+const view = computed(() => props.view)
 const toast = useToast()
 const smartirEnabled = inject('smartirEnabled')
 const { isMobile } = useResponsive()
@@ -296,6 +311,34 @@ async function handleProfileSave(result) {
 }
 
 .badge i {
+  font-size: 14px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--ha-primary-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-heading h2 {
+  margin: 0;
+  color: var(--ha-text-primary-color);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.page-heading p:not(.eyebrow) {
+  margin: 7px 0 0;
+  color: var(--ha-text-secondary-color);
   font-size: 14px;
 }
 </style>

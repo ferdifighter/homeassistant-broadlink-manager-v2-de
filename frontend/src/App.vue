@@ -98,31 +98,57 @@
 
     <aside class="app-sidebar" aria-label="App-Navigation">
       <div class="sidebar-label">Broadlink Manager</div>
-      <button class="sidebar-item active" @click="scrollToSection('dashboard')">
+      <button class="sidebar-item" :class="{ active: currentView === 'dashboard' }" @click="changeView('dashboard')">
         <i class="mdi mdi-view-dashboard-outline"></i>
         <span>Dashboard</span>
       </button>
-      <button class="sidebar-item" @click="scrollToSection('devices')">
+      <button class="sidebar-item" :class="{ active: currentView === 'devices' }" @click="changeView('devices')">
         <i class="mdi mdi-remote"></i>
         <span>Geräte</span>
       </button>
-      <button class="sidebar-item" @click="scrollToSection('commands')">
+      <button class="sidebar-item" :class="{ active: currentView === 'commands' }" @click="changeView('commands')">
         <i class="mdi mdi-code-tags"></i>
         <span>Befehle</span>
       </button>
-      <button class="sidebar-item" @click="scrollToSection('smartir')">
+      <button class="sidebar-item" :class="{ active: currentView === 'smartir' }" @click="changeView('smartir')">
         <i class="mdi mdi-air-conditioner"></i>
         <span>SmartIR</span>
       </button>
       <div class="sidebar-spacer"></div>
-      <button class="sidebar-item" @click="showSettingsMenu = true">
+      <button class="sidebar-item" :class="{ active: currentView === 'settings' }" @click="changeView('settings')">
         <i class="mdi mdi-cog-outline"></i>
         <span>Einstellungen</span>
       </button>
     </aside>
 
     <main class="app-main">
-      <Dashboard />
+      <Dashboard v-if="currentView !== 'settings'" :view="currentView" />
+      <section v-else class="settings-page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Broadlink Manager</p>
+            <h2>Einstellungen</h2>
+            <p>Sprache, Darstellung, Integration und Diagnose verwalten.</p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <article class="settings-card">
+            <i class="mdi mdi-translate"></i>
+            <div><h3>Sprache</h3><p>Home Assistant, Deutsch oder English</p></div>
+            <button class="settings-action" @click="showSettingsMenu = true">Öffnen</button>
+          </article>
+          <article class="settings-card">
+            <i class="mdi mdi-palette-outline"></i>
+            <div><h3>Darstellung</h3><p>Aktuelles Theme: {{ theme }}</p></div>
+            <button class="settings-action" @click="cycleTheme">Theme wechseln</button>
+          </article>
+          <article class="settings-card">
+            <i class="mdi mdi-stethoscope"></i>
+            <div><h3>Diagnose</h3><p>Systeminformationen für Support erfassen.</p></div>
+            <button class="settings-action" @click="showSettingsMenu = true">Werkzeuge</button>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -152,6 +178,7 @@ const appVersion = packageJson.version
 const theme = ref('light') // 'light', 'medium', 'dark'
 const smartirStatus = ref(null)
 const showSettingsMenu = ref(false)
+const currentView = ref('dashboard')
 const loadingDiagnostics = ref(false)
 const updatingIndex = ref(false)
 const smartirEnabled = ref(localStorage.getItem('smartir_enabled') !== 'false') // Default to true
@@ -160,14 +187,10 @@ const changeLanguage = (nextLocale) => {
   setLocale(nextLocale)
 }
 
-const scrollToSection = (section) => {
-  const selectors = {
-    dashboard: '.dashboard',
-    devices: '.device-list-card',
-    commands: '.device-list-card',
-    smartir: '.smartir-status-card'
-  }
-  document.querySelector(selectors[section] || '.dashboard')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const changeView = (view) => {
+  currentView.value = view
+  showSettingsMenu.value = false
+  window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
 // Check if SmartIR is actually installed
@@ -447,6 +470,93 @@ provide('toast', toastRef)
 
 .sidebar-spacer {
   flex: 1;
+}
+
+.settings-page {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--ha-primary-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-heading h2 {
+  margin: 0;
+  color: var(--ha-text-primary-color);
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.page-heading p:not(.eyebrow) {
+  margin: 7px 0 0;
+  color: var(--ha-text-secondary-color);
+  font-size: 14px;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 170px;
+  padding: 18px;
+  border: 1px solid var(--ha-border-color);
+  border-radius: 14px;
+  background: var(--ha-card-background);
+}
+
+.settings-card > i {
+  color: var(--ha-primary-color);
+  font-size: 25px;
+}
+
+.settings-card h3,
+.settings-card p {
+  margin: 0;
+}
+
+.settings-card h3 {
+  font-size: 15px;
+}
+
+.settings-card p {
+  margin-top: 5px;
+  color: var(--ha-text-secondary-color);
+  font-size: 12px;
+}
+
+.settings-action {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 11px;
+  border: 1px solid var(--ha-border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ha-text-primary-color);
+  cursor: pointer;
+}
+
+.settings-action:hover {
+  border-color: var(--ha-primary-color);
+  color: var(--ha-primary-color);
 }
 
 .app-header {
@@ -737,6 +847,14 @@ provide('toast', toastRef)
 
   .app-main {
     margin-left: 0;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading h2 {
+    font-size: 23px;
   }
 
   /* App header */
