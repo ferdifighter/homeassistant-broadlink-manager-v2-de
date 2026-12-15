@@ -1,4 +1,4 @@
-name: "Broadlink Manager Add-ons"
-url: "https://github.com/tonyperkins/homeassistant-broadlink-manager-v2"
-maintainer: "Tony Perkins <perkins.tony@gmail.com>"
-description: "Home Assistant add-on for Broadlink device management"
+name: "Broadlink Manager DE Add-ons"
+url: "https://github.com/ferdifighter/homeassistant-broadlink-manager-v2-de"
+maintainer: "ferdifighter – private multilingual fork"
+description: "Mehrsprachige Home-Assistant-App zur Verwaltung von Broadlink-Geräten"

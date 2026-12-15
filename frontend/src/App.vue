@@ -16,6 +16,12 @@
               <i class="mdi mdi-cog"></i>
             </button>
             <div v-if="showSettingsMenu" class="settings-menu">
+              <div class="menu-section-title">Sprache / Language</div>
+              <div class="language-switcher" role="group" aria-label="Language">
+                <button class="menu-item language-option" :class="{ active: localeSource === 'home_assistant' }" @click="useHomeAssistantLocale">Home Assistant</button>
+                <button class="menu-item language-option" :class="{ active: locale === 'de-DE' }" @click="changeLanguage('de-DE')">Deutsch</button>
+                <button class="menu-item language-option" :class="{ active: locale === 'en-US' }" @click="changeLanguage('en-US')">English</button>
+              </div>
               <div class="menu-section-title">Integration Settings</div>
               <div 
                 class="menu-item toggle-item" 
@@ -111,6 +117,7 @@ import { smartirService } from './services/smartir'
 import api from './services/api'
 import packageJson from '../package.json'
 import { copyToClipboard as copyToClipboardUtil, downloadFile } from './utils/clipboard'
+import { locale, localeSource, setLocale, useHomeAssistantLocale, initializeLocaleFromHomeAssistant } from './i18n'
 
 const toastRef = ref(null)
 
@@ -123,6 +130,10 @@ const showSettingsMenu = ref(false)
 const loadingDiagnostics = ref(false)
 const updatingIndex = ref(false)
 const smartirEnabled = ref(localStorage.getItem('smartir_enabled') !== 'false') // Default to true
+
+const changeLanguage = (nextLocale) => {
+  setLocale(nextLocale)
+}
 
 // Check if SmartIR is actually installed
 const smartirInstalled = computed(() => {
@@ -241,6 +252,7 @@ const handleClickOutside = (event) => {
 }
 
 onMounted(() => {
+  initializeLocaleFromHomeAssistant()
   document.addEventListener('click', handleClickOutside)
 })
 

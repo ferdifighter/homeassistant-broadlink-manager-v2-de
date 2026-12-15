@@ -10,15 +10,15 @@
         >
           <i class="mdi" :class="getIcon(toast.type)"></i>
           <div class="toast-content">
-            <div v-if="toast.title" class="toast-title">{{ toast.title }}</div>
-            <div class="toast-message">{{ toast.message }}</div>
-            <div v-if="toast.description" class="toast-description">{{ toast.description }}</div>
+            <div v-if="toast.title" class="toast-title">{{ t(toast.title) }}</div>
+            <div class="toast-message">{{ t(toast.message) }}</div>
+            <div v-if="toast.description" class="toast-description">{{ t(toast.description) }}</div>
           </div>
           <button 
             @click="removeToast(toast.id)" 
             class="toast-close"
             :class="{ 'toast-close-prominent': toast.type === 'error' || toast.type === 'warning' }"
-            :title="toast.type === 'error' || toast.type === 'warning' ? 'Click to dismiss' : 'Close'"
+            :title="toast.type === 'error' || toast.type === 'warning' ? t('Click to dismiss') : t('Close')"
           >
             <i class="mdi mdi-close"></i>
           </button>
@@ -30,6 +30,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { t } from '../i18n'
 
 const toasts = ref([])
 let nextId = 0

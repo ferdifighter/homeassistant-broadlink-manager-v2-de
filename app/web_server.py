@@ -352,6 +352,23 @@ class BroadlinkWebServer:
                 logger.error(f"Error getting theme: {e}")
                 return jsonify({"error": str(e)}), 500
 
+        @self.app.route("/api/config")
+        def get_frontend_config():
+            """Expose the Home Assistant language for frontend localization."""
+            try:
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                ha_config = loop.run_until_complete(self._make_ha_request("GET", "config")) or {}
+                loop.close()
+                raw_language = ha_config.get("language") or ha_config.get("locale")
+                return jsonify({
+                    "language": self._normalize_frontend_locale(raw_language),
+                    "source": "home_assistant" if raw_language else "fallback",
+                })
+            except Exception as e:
+                logger.warning(f"Could not read Home Assistant language: {e}")
+                return jsonify({"language": "de-DE", "source": "fallback"})
+
         @self.app.route("/api/send", methods=["POST"])
         def send_command():
             """Send a command"""
@@ -1305,6 +1322,18 @@ class BroadlinkWebServer:
                             f"POST API request failed with status {response.status}: {response_text}"
                         )
                         return None
+
+    @staticmethod
+    def _normalize_frontend_locale(raw_language: Optional[str]) -> str:
+        """Map HA language tags to the locales supported by the frontend."""
+        value = (raw_language or "").lower().replace("_", "-")
+        if value.startswith("en"):
+            return "en-US"
+        if value.startswith("de"):
+            return "de-DE"
+        # German is the safe product default when HA omits language or returns
+        # a locale not covered by the bundled translations.
+        return "de-DE"
 
     def _get_call_id(self) -> str:
         """Generate a unique call ID for tracking concurrent requests"""

@@ -1,7 +1,7 @@
-name: Broadlink Manager v2 (Beta)
-version: "0.5.1-beta.14"
-slug: broadlink-manager-v2
-description: Next-generation Broadlink device manager with Vue 3 interface (Beta)
+name: Broadlink Manager v2 DE (Mehrsprachig)
+version: "0.5.1-beta.14-de1"
+slug: broadlink-manager-v2-de
+description: Mehrsprachiger Broadlink-Gerätemanager mit Vue-3-Oberfläche
 arch:
   - amd64
   - aarch64
@@ -35,6 +35,6 @@ hassio_api: true
 hassio_role: default
 host_network: true
 apparmor: false
-image: ghcr.io/tonyperkins/homeassistant-broadlink-manager-v2
+image: ghcr.io/ferdifighter/homeassistant-broadlink-manager-v2-de
 map:
   - config:rw

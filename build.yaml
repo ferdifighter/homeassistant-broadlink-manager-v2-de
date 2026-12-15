@@ -1,4 +1,4 @@
-image: "ghcr.io/tonyperkins/homeassistant-broadlink-manager-v2/{arch}"
+image: "ghcr.io/ferdifighter/homeassistant-broadlink-manager-v2-de/{arch}"
 labels:
   org.opencontainers.image.title: "Broadlink Manager"
   org.opencontainers.image.description: "A Home Assistant add-on for managing Broadlink devices"

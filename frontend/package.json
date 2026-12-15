@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test test/"
+    "test": "node --test test/commandSuggestions.test.mjs test/directLearningStream.test.mjs test/i18n.test.js test/jsonGenerator.test.mjs test/yamlGenerator.test.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",
