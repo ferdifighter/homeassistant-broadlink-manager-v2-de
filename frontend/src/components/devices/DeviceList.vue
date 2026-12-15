@@ -2146,4 +2146,116 @@ const handleSendCommand = async ({ device, command }) => {
     max-width: 90vw;
   }
 }
+
+/* Modern dashboard presentation: compact toolbar, clear hierarchy, quiet surfaces. */
+.device-list-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.card-header {
+  padding: 18px 22px;
+  border: 1px solid var(--ha-border-color);
+  border-radius: 16px 16px 0 0;
+  background: var(--ha-card-background);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card-header:hover {
+  background: var(--ha-card-background);
+}
+
+.header-left h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ha-primary-color) 14%, transparent);
+}
+
+.header-badges {
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.header-info {
+  border: 1px solid var(--ha-border-color);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: transparent;
+}
+
+.card-body {
+  padding: 20px 22px 24px;
+  border: 1px solid var(--ha-border-color);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  background: color-mix(in srgb, var(--ha-card-background) 86%, transparent);
+  gap: 18px;
+}
+
+.filter-bar {
+  margin-bottom: 4px;
+}
+
+.filter-search-row {
+  margin-bottom: 0;
+}
+
+.search-input-wrapper {
+  min-height: 46px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ha-background-color) 72%, var(--ha-card-background));
+}
+
+.search-input {
+  font-size: 14px;
+}
+
+.device-grid {
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.device-grid :deep(.device-card) {
+  min-height: 216px;
+}
+
+@media (min-width: 1200px) {
+  .device-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .card-header,
+  .card-body {
+    border-radius: 12px;
+  }
+
+  .card-header {
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+
+  .header-left {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .card-body {
+    padding: 14px;
+  }
+}
 </style>

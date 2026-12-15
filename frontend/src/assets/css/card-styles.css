@@ -175,6 +175,77 @@
   gap: 8px;
 }
 
+/* Compact device cards for the modern dashboard grid. */
+.device-card,
+.profile-card {
+border-radius: 14px;
+padding: 16px;
+gap: 12px;
+background: color-mix(in srgb, var(--ha-card-background) 96%, var(--ha-primary-color));
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.device-card:hover,
+.profile-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.device-header,
+.profile-card-header {
+gap: 12px;
+}
+
+.device-icon,
+.profile-icon {
+width: 42px;
+height: 42px;
+border-radius: 12px;
+}
+
+.device-info h3,
+.profile-details h4 {
+font-size: 16px;
+font-weight: 650;
+}
+
+.device-type,
+.tag {
+padding: 3px 8px;
+border-radius: 999px;
+font-size: 11px;
+letter-spacing: 0.02em;
+}
+
+.device-stats,
+.profile-stats {
+gap: 12px;
+}
+
+.stat,
+.profile-stats {
+font-size: 13px;
+}
+
+.device-meta {
+padding-top: 10px;
+}
+
+.device-id,
+.device-code,
+.storage-name,
+.broadlink-entity,
+.controller-device {
+font-size: 11px;
+}
+
+.icon-btn,
+.action-btn {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+}
+
 .icon-btn,
 .action-btn {
   width: 36px;
@@ -342,3 +413,13 @@
     font-size: 10px;
   }
 }
+
+/* Final desktop overrides for compact action controls. */
+@media (min-width: 768px) {
+  .icon-btn,
+  .action-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
