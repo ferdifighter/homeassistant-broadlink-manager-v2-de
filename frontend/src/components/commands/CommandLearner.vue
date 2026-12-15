@@ -2794,4 +2794,134 @@ const copyCommandCode = async (commandName) => {
   color: var(--ha-primary-color, #03a9f4);
   font-size: 12px;
 }
+
+/* Two-column command manager: settings left, learned commands right. */
+.modal-content {
+  max-width: 1120px;
+  width: min(1120px, calc(100vw - 32px));
+  border-radius: 14px;
+}
+
+.modal-header,
+.modal-footer {
+  padding: 14px 20px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 18px 20px;
+}
+
+.modal-body > form,
+.modal-body > .smartir-info {
+  grid-column: 1;
+}
+
+.modal-body > .learned-commands {
+  grid-column: 2;
+  grid-row: 1 / span 20;
+  max-height: calc(90vh - 118px);
+  overflow: auto;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--ha-border-color);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ha-card-background) 94%, var(--ha-primary-color));
+}
+
+.modal-body > .learned-commands .command-list {
+  max-height: calc(90vh - 230px);
+  overflow-y: auto;
+}
+
+.modal-body > .section-divider,
+.modal-body > .loading-commands,
+.modal-body > .untracked-commands,
+.modal-body > .no-commands-import {
+  grid-column: 1 / -1;
+}
+
+.modal-body form .form-group {
+  margin-bottom: 12px;
+}
+
+.modal-body form .form-group label,
+.modal-body form .form-group small {
+  font-size: 12px;
+}
+
+.modal-body form input,
+.modal-body form select,
+.modal-body form textarea {
+  font-size: 13px;
+}
+
+.modal-body .radio-card-group {
+  gap: 8px;
+}
+
+.modal-body .radio-card {
+  min-height: 46px;
+  padding: 9px 10px;
+}
+
+.modal-body .learn-action {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-body .learn-action .btn-large {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.commands-header {
+  margin-bottom: 10px;
+}
+
+.commands-header h3 {
+  font-size: 15px;
+}
+
+.command-item {
+  min-height: 42px;
+  padding: 8px 10px;
+}
+
+.command-name {
+  font-size: 13px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 900px) {
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-body > form,
+  .modal-body > .smartir-info,
+  .modal-body > .learned-commands {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .modal-body > .learned-commands {
+    max-height: none;
+  }
+
+  .modal-body > .learned-commands .command-list {
+    max-height: 320px;
+  }
+}
 </style>

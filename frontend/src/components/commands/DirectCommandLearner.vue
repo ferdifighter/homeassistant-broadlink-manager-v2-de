@@ -731,4 +731,86 @@ const finish = () => {
   padding: 12px 24px;
   font-size: 16px;
 }
+
+/* Compact two-column learner layout. */
+.modal-content {
+  max-width: 860px;
+  width: min(860px, calc(100vw - 32px));
+  border-radius: 14px;
+}
+
+.modal-header {
+  padding: 16px 20px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+}
+
+.modal-body {
+  padding: 18px 20px;
+}
+
+.modal-body form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 18px;
+}
+
+.modal-body form .form-group,
+.modal-body form .form-actions {
+  margin: 0;
+}
+
+.modal-body form .form-group:first-child,
+.modal-body form .form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  margin-top: 2px;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.form-group input[type="text"] {
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.radio-group {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.learning-state,
+.success-state,
+.error-state,
+.testing-state,
+.test-result-state {
+  padding: 12px;
+}
+
+.learning-icon,
+.success-icon,
+.error-icon,
+.testing-icon,
+.result-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+  .modal-body form {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-body form .form-group,
+  .modal-body form .form-actions {
+    grid-column: 1;
+  }
+}
 </style>
