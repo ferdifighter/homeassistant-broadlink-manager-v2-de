@@ -48,6 +48,17 @@ test('mixed SmartIR status text is translated without changing command values', 
   assert.equal(t('Mode: cool, Temp: 19°C, Fan: auto, Preset: sleep'), 'Modus: Kühlen, Temperatur: 19 °C, Lüfter: automatisch, Voreinstellung: Schlafen')
 })
 
+test('dashboard status and banner text are translated in German', () => {
+  setLocale('de-DE')
+  assert.equal(t('SmartIR Detected (v1.18.2)'), 'SmartIR erkannt (v1.18.2)')
+  assert.equal(t('You can now create climate device profiles with full temperature and HVAC mode control.'), 'Du kannst jetzt Klimageräteprofile mit vollständiger Temperatur- und HLK-Modussteuerung erstellen.')
+  assert.equal(t('Learn More'), 'Mehr erfahren')
+  assert.equal(t('Got it'), 'Verstanden')
+  assert.equal(t('No area'), 'Kein Bereich')
+  assert.equal(t('Not Set'), 'Nicht festgelegt')
+  assert.equal(t('Built with Vue 3.5.22'), 'Erstellt mit Vue 3.5.22')
+})
+
 test('English is selectable as the fallback locale', () => {
   setLocale('en-US')
   assert.equal(locale.value, 'en-US')

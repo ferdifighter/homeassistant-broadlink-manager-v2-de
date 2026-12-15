@@ -228,7 +228,14 @@ const de = {
   'Fixed Frequency Learning:': 'Lernen mit fester Frequenz:',
   'Skip frequency sweep and learn at a specific frequency.': 'Frequenzsuche überspringen und mit einer bestimmten Frequenz lernen.',
   'Uses direct device communication for real-time progress and faster learning.': 'Verwendet die direkte Gerätekommunikation für Fortschritt in Echtzeit und schnelleres Lernen.',
-  'Common frequencies: 433.92 MHz (EU/Asia), 315 MHz (North America), 434 MHz (some remotes).': 'Übliche Frequenzen: 433,92 MHz (EU/Asien), 315 MHz (Nordamerika), 434 MHz (einige Fernbedienungen).'
+  'Common frequencies: 433.92 MHz (EU/Asia), 315 MHz (North America), 434 MHz (some remotes).': 'Übliche Frequenzen: 433,92 MHz (EU/Asien), 315 MHz (Nordamerika), 434 MHz (einige Fernbedienungen).',
+  'SmartIR Detected (v1.18.2)': 'SmartIR erkannt (v1.18.2)',
+  'You can now create climate device profiles with full temperature and HVAC mode control.': 'Du kannst jetzt Klimageräteprofile mit vollständiger Temperatur- und HLK-Modussteuerung erstellen.',
+  'Learn More': 'Mehr erfahren',
+  'Got it': 'Verstanden',
+  'No area': 'Kein Bereich',
+  'Not Set': 'Nicht festgelegt',
+  'Built with Vue 3.5.22': 'Erstellt mit Vue 3.5.22'
 }
 
 const replacements = [
@@ -236,6 +243,8 @@ const replacements = [
   [/^Imported (\d+) commands from Broadlink storage$/, '$1 Befehle aus dem Broadlink-Speicher importiert'],
   [/^Synced (\d+) of (\d+) devices$/, '$1 von $2 Geräten synchronisiert'],
   [/^Loaded (\d+) commands$/, '$1 Befehle geladen'],
+  [/^SmartIR Detected \((v[^)]+)\)$/, 'SmartIR erkannt ($1)'],
+  [/^Built with Vue (.+)$/, 'Erstellt mit Vue $1'],
   [/^Command sent: (.+)$/, 'Befehl gesendet: $1'],
   [/^Failed to send (.+): (.+)$/, 'Befehl $1 konnte nicht gesendet werden: $2'],
   [/^Updated to v(.+) \((\d+) devices\)$/, 'Auf v$1 aktualisiert ($2 Geräte)']
