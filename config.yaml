@@ -1,5 +1,5 @@
 name: Broadlink Manager v2 DE (Mehrsprachig)
-version: "0.5.1-beta.14-de1"
+version: 0.5.1-beta.14-de2
 slug: broadlink-manager-v2-de
 description: Mehrsprachiger Broadlink-Gerätemanager mit Vue-3-Oberfläche
 arch:

@@ -23,6 +23,31 @@ test('dynamic UI messages are translated without changing values', () => {
   assert.equal(t('Updated to v1.2.3 (4 devices)'), 'Auf v1.2.3 aktualisiert (4 Geräte)')
 })
 
+test('command learning workflow is fully translated in German', () => {
+  setLocale('de-DE')
+  assert.equal(t('Learning Method'), 'Lernmethode')
+  assert.equal(t('Save Destination'), 'Speicherziel')
+  assert.equal(t('Or Import Existing Code'), 'Oder vorhandenen Code importieren')
+  assert.equal(t('Paste base64 encoded command code here...'), 'Base64-codierten Befehlscode hier einfügen ...')
+  assert.equal(t('Suggested Commands'), 'Vorgeschlagene Befehle')
+  assert.equal(t('Custom command...'), 'Benutzerdefinierter Befehl ...')
+  assert.equal(t('Tracked Commands'), 'Verfolgte Befehle')
+  assert.equal(t('How it works:'), 'So funktioniert es:')
+  assert.equal(t('Direct (Recommended)'), 'Direkt (empfohlen)')
+  assert.equal(t('Both'), 'Beide')
+  assert.equal(t('Legacy'), 'Kompatibilitätsmodus')
+})
+
+test('mixed SmartIR status text is translated without changing command values', () => {
+  setLocale('de-DE')
+  assert.equal(
+    t('1 command already learned. You can re-learn any command by clicking the delete icon and then "Learn Command".'),
+    '1 Befehl bereits gelernt. Du kannst jeden Befehl neu lernen, indem du auf das Löschsymbol und anschließend auf „Befehl lernen“ klickst.'
+  )
+  assert.equal(t('Turn device off'), 'Gerät ausschalten')
+  assert.equal(t('Mode: cool, Temp: 19°C, Fan: auto, Preset: sleep'), 'Modus: Kühlen, Temperatur: 19 °C, Lüfter: automatisch, Voreinstellung: Schlafen')
+})
+
 test('English is selectable as the fallback locale', () => {
   setLocale('en-US')
   assert.equal(locale.value, 'en-US')

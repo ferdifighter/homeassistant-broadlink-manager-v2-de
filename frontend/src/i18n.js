@@ -193,7 +193,42 @@ const de = {
   'Download Error': 'Downloadfehler',
   'Error': 'Fehler',
   'Tested': 'Getestet',
-  'Code Loaded': 'Code geladen'
+  'Code Loaded': 'Code geladen',
+  'Learning Method': 'Lernmethode',
+  'Learning Methods': 'Lernmethoden',
+  'Save Destination': 'Speicherziel',
+  'Save Destination Options': 'Optionen für das Speicherziel',
+  'Or Import Existing Code': 'Oder vorhandenen Code importieren',
+  'Paste base64 encoded command code here...': 'Base64-codierten Befehlscode hier einfügen ...',
+  'Suggested Commands': 'Vorgeschlagene Befehle',
+  'From Your Other Devices': 'Von deinen anderen Geräten',
+  'Custom command...': 'Benutzerdefinierter Befehl ...',
+  'Enter custom command name': 'Benutzerdefinierten Befehlsnamen eingeben',
+  'Tracked Commands': 'Verfolgte Befehle',
+  'How it works:': 'So funktioniert es:',
+  'Direct (Recommended)': 'Direkt (empfohlen)',
+  'Both': 'Beide',
+  'Legacy': 'Kompatibilitätsmodus',
+  'Back': 'Zurück',
+  'Next': 'Weiter',
+  'Import Code': 'Code importieren',
+  'Importing...': 'Wird importiert ...',
+  'Learning...': 'Wird gelernt ...',
+  'Ready!': 'Bereit!',
+  'This may take up to 30 seconds': 'Dies kann bis zu 30 Sekunden dauern',
+  'Connecting and authenticating with Broadlink device (this takes a few seconds)': 'Verbindung und Authentifizierung mit dem Broadlink-Gerät (dies dauert einige Sekunden)',
+  'Turn device off': 'Gerät ausschalten',
+  '1 command already learned. You can re-learn any command by clicking the delete icon and then "Learn Command".': '1 Befehl bereits gelernt. Du kannst jeden Befehl neu lernen, indem du auf das Löschsymbol und anschließend auf „Befehl lernen“ klickst.',
+  'Mode: cool, Temp: 19°C, Fan: auto, Preset: sleep': 'Modus: Kühlen, Temperatur: 19 °C, Lüfter: automatisch, Voreinstellung: Schlafen',
+  'Infrared (IR) - Most common for AC, TV, etc.': 'Infrarot (IR) – häufig für Klimaanlagen, Fernseher usw.',
+  'Radio Frequency (RF) - For RF remotes': 'Funkfrequenz (RF) – für Funkfernbedienungen',
+  'Broadlink Device': 'Broadlink-Gerät',
+  'Commands will be learned using this device. To change it, edit the device.': 'Befehle werden mit diesem Gerät gelernt. Zum Ändern muss das Gerät bearbeitet werden.',
+  'Direct mode enabled - Real-time progress via direct device connection': 'Direktmodus aktiviert – Fortschritt in Echtzeit über die direkte Geräteverbindung',
+  'Fixed Frequency Learning:': 'Lernen mit fester Frequenz:',
+  'Skip frequency sweep and learn at a specific frequency.': 'Frequenzsuche überspringen und mit einer bestimmten Frequenz lernen.',
+  'Uses direct device communication for real-time progress and faster learning.': 'Verwendet die direkte Gerätekommunikation für Fortschritt in Echtzeit und schnelleres Lernen.',
+  'Common frequencies: 433.92 MHz (EU/Asia), 315 MHz (North America), 434 MHz (some remotes).': 'Übliche Frequenzen: 433,92 MHz (EU/Asien), 315 MHz (Nordamerika), 434 MHz (einige Fernbedienungen).'
 }
 
 const replacements = [
@@ -225,7 +260,17 @@ const uiWords = {
   Existing: 'Vorhanden', Current: 'Aktuell', Next: 'Nächste', Previous: 'Vorherige', Start: 'Starten', Stop: 'Stopp',
   Ready: 'Bereit', Installed: 'Installiert', Direct: 'Direkt', Legacy: 'Legacy', Mode: 'Modus', Modes: 'Modi',
   Speed: 'Geschwindigkeit', Speeds: 'Geschwindigkeiten', Low: 'Niedrig', Mid: 'Mittel', High: 'Hoch', Auto: 'Automatisch',
-  Cool: 'Kühlen', Heat: 'Heizen', Off: 'Aus', On: 'Ein', Swing: 'Schwenken', Code: 'Code', Steps: 'Schritte', Step: 'Schritt'
+  Cool: 'Kühlen', Heat: 'Heizen', Off: 'Aus', On: 'Ein', Swing: 'Schwenken',  Code: 'Code', Steps: 'Schritte', Step: 'Schritt',
+  command: 'Befehl', commands: 'Befehle', already: 'bereits', learned: 'gelernt',
+  You: 'Du', can: 'kannst', re: 'neu', learn: 'lernen', any: 'jeden',
+  by: 'indem', clicking: 'Klicken auf', the: 'das', delete: 'Löschen', icon: 'Symbol',
+  and: 'und', then: 'anschließend', Press: 'Drücke', button: 'Taste',
+  device: 'Gerät', devices: 'Geräte', found: 'gefunden', Point: 'Richte', your: 'deine',
+  remote: 'Fernbedienung', directly: 'direkt', at: 'auf', wait: 'warte', for: 'auf',
+  confirmation: 'Bestätigung', up: 'bis', seconds: 'Sekunden', COOL: 'KÜHLEN', auto: 'automatisch',
+  sleep: 'Schlafen', Mode: 'Modus', Temp: 'Temperatur', Preset: 'Voreinstellung',
+  Fan: 'Lüfter', Most: 'Häufigste', common: 'häufige', AC: 'Klimaanlagen', TV: 'Fernseher',
+  Both: 'Beide', Import: 'Importieren', Existing: 'Vorhandenen', Code: 'Code'
 }
 
 // Render safely in German until the current Home Assistant configuration is read.
