@@ -279,7 +279,7 @@ const uiWords = {
   confirmation: 'Bestätigung', up: 'bis', seconds: 'Sekunden', COOL: 'KÜHLEN', auto: 'automatisch',
   sleep: 'Schlafen', Mode: 'Modus', Temp: 'Temperatur', Preset: 'Voreinstellung',
   Fan: 'Lüfter', Most: 'Häufigste', common: 'häufige', AC: 'Klimaanlagen', TV: 'Fernseher',
-  Both: 'Beide', Import: 'Importieren', Existing: 'Vorhandenen', Code: 'Code'
+  Both: 'Beide', Import: 'Importieren', Existing: 'Vorhandenen', Code: 'Code', Built: 'Erstellt',
 }
 
 // Render safely in German until the current Home Assistant configuration is read.
